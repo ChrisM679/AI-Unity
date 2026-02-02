@@ -16,6 +16,11 @@ public class AgentSpawner : MonoBehaviour
 
     void Update()
     {
+        if (Keyboard.current.tabKey.wasPressedThisFrame)
+        {
+            agentIndex = ++agentIndex % agents.Length;
+        }
+
         if (Mouse.current.leftButton.wasPressedThisFrame ||
            (Mouse.current.leftButton.IsPressed() && Keyboard.current.leftCtrlKey.isPressed))
         {
@@ -27,4 +32,3 @@ public class AgentSpawner : MonoBehaviour
         }
     }
 }
-

@@ -1,32 +1,42 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
+
 public class DistancePerception : Perception
 {
-    // method overrides Perception base class
+    // method overrides Perception base class 
     public override GameObject[] GetGameObjects()
     {
-        // dynamic list to store perceived game objects
+        // dynamic list to store perceived game objects 
         List<GameObject> result = new List<GameObject>();
-        // get all colliders inside sphere
-        var colliders = Physics.OverlapSphere(transform.position, maxDistance);
+
+        // get all colliders inside sphere 
+        var colliders = Physics.OverlapSphere(transform.position, maxHalfAngle);
         foreach (var collider in colliders)
         {
-            // do not include ourselves
+            // do not include ourselves 
             if (collider.gameObject == gameObject) continue;
-            // check for matching tag
+            // check for matching tag 
             if (tagName == "" || collider.tag == tagName)
             {
-                // check if within max angle range
+                // check if within max angle range 
                 Vector3 direction = collider.transform.position - transform.position;
                 float angle = Vector3.Angle(direction, transform.forward);
-                if (angle <= maxAngle)
+                if (angle <= fov)
                 {
-                    // add game object to result
+                    // add game object to result 
                     result.Add(collider.gameObject);
                 }
             }
         }
         return result.ToArray();
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (!debug) return;
+
+        Gizmos.color = debugColor;
+        Gizmos.DrawWireSphere(transform.position, maxHalfAngle);
+
     }
 }

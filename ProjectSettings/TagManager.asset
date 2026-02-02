@@ -6,15 +6,17 @@ TagManager:
   tags:
   - Agent01
   - Agent02
+  - Enviroment
+  - Flock
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Spawn
   - Water
   - UI
-  - 
-  - 
+  - Agent
+  - Environment
   - 
   - 
   - 
